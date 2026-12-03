@@ -1,0 +1,4 @@
+# One app repo per line: owner/repo  (every .apk on its latest GitHub Release goes into the F-Droid repo)
+ajone79/Date-labels
+ajone79/Phx-widget
+ajone79/bus-widget-releases

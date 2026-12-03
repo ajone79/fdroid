@@ -1,0 +1,91 @@
+name: Update F-Droid repo
+
+on:
+  schedule:
+    - cron: "17 * * * *"     # hourly: picks up new app releases
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install fdroidserver
+        run: |
+          pip install --quiet fdroidserver segno
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          echo "$BT" >> "$GITHUB_PATH"
+
+      - name: Download latest APKs from each app repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p site/repo
+          grep -v '^\s*#' apps.txt | grep -v '^\s*$' | while read -r REPO; do
+            echo "== $REPO"
+            gh release download --repo "$REPO" --pattern '*.apk' --dir site/repo --clobber \
+              || echo "::warning::No APKs found for $REPO (is the repo public with a release?)"
+          done
+          ls -la site/repo
+
+      - name: Build signed F-Droid index
+        working-directory: site
+        env:
+          KEYSTORE_B64: ${{ secrets.FDROID_KEYSTORE_B64 }}
+          KEYSTORE_PASS: ${{ secrets.FDROID_KEYSTORE_PASS }}
+        run: |
+          test -n "$KEYSTORE_B64" || { echo "::error::Add the FDROID_KEYSTORE_B64 secret"; exit 1; }
+          echo "$KEYSTORE_B64" | base64 -d > keystore.p12
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          cat > config.yml <<CFG
+          repo_url: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/repo
+          repo_name: Ajay's apps
+          repo_description: Apps by ajone79. Updates arrive here automatically.
+          repo_icon: icon.png
+          archive_older: 0
+          keystore: keystore.p12
+          repo_keyalias: repokey
+          keystorepass: "$KEYSTORE_PASS"
+          keypass: "$KEYSTORE_PASS"
+          keydname: CN=ajone79 F-Droid repo, O=ajone79
+          sdk_path: $ANDROID_HOME
+          apksigner: $BT/apksigner
+          CFG
+          chmod 600 config.yml keystore.p12
+          FP=$(keytool -list -v -keystore keystore.p12 -storepass "$KEYSTORE_PASS" -alias repokey | grep 'SHA256:' | head -1 | sed 's/.*SHA256: //; s/://g' | tr 'A-F' 'a-f')
+          echo "FDROID_FP=$FP" >> "$GITHUB_ENV"
+          mkdir -p repo/icons
+          cp ../icon.png repo/icons/icon.png 2>/dev/null || true
+          fdroid update --create-metadata --pretty --use-date-from-apk
+          rm -f keystore.p12 config.yml
+          rm -rf metadata tmp
+
+      - name: Landing page with QR code
+        working-directory: site
+        run: python ../make_index.py
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
