@@ -40,9 +40,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p site/repo
-          grep -v '^\s*#' apps.txt | grep -v '^\s*$' | while read -r REPO; do
-            echo "== $REPO"
-            gh release download --repo "$REPO" --pattern '*.apk' --dir site/repo --clobber \
+          grep -v '^\s*#' apps.txt | grep -v '^\s*$' | while read -r REPO PATTERN; do
+            PATTERN="${PATTERN:-*.apk}"
+            echo "== $REPO ($PATTERN)"
+            gh release download --repo "$REPO" --pattern "$PATTERN" --dir site/repo --clobber \
               || echo "::warning::No APKs found for $REPO (is the repo public with a release?)"
           done
           ls -la site/repo
