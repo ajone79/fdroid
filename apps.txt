@@ -1,4 +1,6 @@
-# One app repo per line: owner/repo  (every .apk on its latest GitHub Release goes into the F-Droid repo)
-ajone79/Date-labels
+# One app repo per line: owner/repo [apk-pattern]
+# Without a pattern every .apk on the latest GitHub Release goes in.
+# Date-labels: only the Blank edition. Ajay's own edition is left out (it shows his bookings).
+ajone79/Date-labels date-labels-blank.apk
 ajone79/Phx-widget
 ajone79/bus-widget-releases
