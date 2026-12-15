@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date Labels – Privacy policy</title>
+<style>
+  body { font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1e293b; max-width: 720px; margin: 0 auto; padding: 24px 20px 60px; }
+  h1 { font-size: 1.7rem; margin-bottom: .2rem; }
+  h2 { font-size: 1.2rem; margin-top: 2rem; }
+  .muted { color: #64748b; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; vertical-align: top; border-bottom: 1px solid #e2e8f0; padding: 8px 6px; }
+</style>
+</head>
+<body>
+<h1>Date Labels – Privacy policy</h1>
+<p class="muted">Applies to the Android app “Date Labels” (package uk.co.datelabels.app.blank). Last updated 15 December 2026.</p>
+
+<p>Date Labels prints food date labels on a Bluetooth label printer. It has no adverts, no analytics, no tracking and no user accounts. The developer does not sell or share your data.</p>
+
+<h2>What stays on your device</h2>
+<p>Your product list, shelf lives, staff names or initials, printer and label settings, the list of items due to expire, and any photos you add to products are stored only in the app's storage on your device. Uninstalling the app or clearing its storage deletes them.</p>
+
+<h2>Bluetooth and location permission</h2>
+<p>The app uses Bluetooth to find and connect to your label printer and to send it the label images. On Android 11 and older, Android requires the location permission for any Bluetooth scan. The app does not read, store or send your location.</p>
+
+<h2>Optional features that send data off your device</h2>
+<table>
+  <tr><th>Feature</th><th>What is sent</th><th>Where</th></tr>
+  <tr>
+    <td><b>Share across devices</b> (Settings → Sharing). Off unless you create or join a site.</td>
+    <td>Your settings: product list, shelf lives, staff names or initials, label settings, and your Groq key if you entered one. The site PIN is stored only as a one-way hash.</td>
+    <td>A Supabase database run by the developer, hosted in London (UK). Kept until you ask for it to be deleted.</td>
+  </tr>
+  <tr>
+    <td><b>Scan</b> (reading a product label from a photo). Off unless you enter your own Groq API key.</td>
+    <td>The photo you take, sent only when you press Scan.</td>
+    <td>Groq, Inc. (USA), using your own Groq account. The app does not keep the photo. Groq's own privacy policy applies.</td>
+  </tr>
+  <tr>
+    <td><b>Version check</b></td>
+    <td>A request for a small status file, with no personal data. Used to tell you if this version is withdrawn or needs updating.</td>
+    <td>GitHub (raw.githubusercontent.com). GitHub sees your IP address, as with any web request.</td>
+  </tr>
+</table>
+<p>All of these use encrypted HTTPS connections.</p>
+
+<h2>Subscription payments</h2>
+<p>The Google Play version needs a yearly subscription to print. Payment is handled entirely by Google Play. The app only asks Google Play whether this Google account has an active subscription. The developer never sees your card details, and Google's privacy policy applies to the payment.</p>
+
+<h2>Children</h2>
+<p>The app is a workplace tool for kitchens and is not aimed at children.</p>
+
+<h2>Deleting your data</h2>
+<ul>
+  <li>On your device: uninstall the app, or clear its storage in Android settings.</li>
+  <li>Shared settings: in Settings → Sharing, tap Leave on each device, then ask the developer to delete the site using the contact link below. It is deleted within 30 days.</li>
+</ul>
+
+<h2>Changes</h2>
+<p>If this policy changes, the new version is posted on this page with a new date.</p>
+
+<h2>Contact</h2>
+<p>Open an issue at <a href="https://github.com/ajone79/date-labels/issues">github.com/ajone79/date-labels/issues</a>.</p>
+</body>
+</html>
