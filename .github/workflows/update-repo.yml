@@ -82,7 +82,9 @@ jobs:
 
       - name: Landing page with QR code
         working-directory: site
-        run: python ../make_index.py
+        run: |
+          python ../make_index.py
+          cp -r ../pages/. .    # extra static pages, e.g. app privacy policies
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
